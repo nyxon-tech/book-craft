@@ -1,0 +1,17 @@
+{
+  "name": "nyxon-book",
+  "owner": {
+    "name": "NYXON",
+    "url": "https://github.com/nyxon-tech"
+  },
+  "metadata": {
+    "description": "Book editing skill from NYXON."
+  },
+  "plugins": [
+    {
+      "name": "book-craft",
+      "source": "./",
+      "description": "Your coding agent edits books: researches the publishing rules of the country, keeps the author's voice, reports every change, and lays the book out as a print PDF and a Word file."
+    }
+  ]
+}

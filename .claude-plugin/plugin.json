@@ -1,0 +1,13 @@
+{
+  "name": "book-craft",
+  "version": "1.0.0",
+  "description": "Your coding agent edits books: researches the publishing rules of the country, keeps the author's voice, reports every change, and lays the book out as a print PDF and a Word file. Persian, English and other languages.",
+  "author": {
+    "name": "NYXON",
+    "url": "https://github.com/nyxon-tech"
+  },
+  "homepage": "https://github.com/nyxon-tech/book-craft",
+  "repository": "https://github.com/nyxon-tech/book-craft",
+  "license": "MIT",
+  "keywords": ["book", "editing", "copyediting", "publishing", "agent-skill", "persian", "farsi", "typesetting"]
+}
