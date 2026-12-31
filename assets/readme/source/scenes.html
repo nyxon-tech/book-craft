@@ -1,0 +1,153 @@
+<!doctype html><meta charset="utf-8">
+<!-- Every picture of the README, in Persian and English. render.mjs opens this page as scenes.html?s=<scene>&l=<fa|en>. -->
+<style>
+@font-face{font-family:Vazirmatn;src:url(../../../skills/book-craft/assets/fonts/Vazirmatn-Regular.ttf)}
+@font-face{font-family:Vazirmatn;font-weight:700;src:url(../../../skills/book-craft/assets/fonts/Vazirmatn-Bold.ttf)}
+:root{--ink:#16181d;--red:#d2202f;--deep:#a81522;--blue:#2450b2;--paper:#fff;--desk:#e4e7ec;--mute:#6a7080}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent}
+body{font:22px/1.7 Vazirmatn;color:var(--ink);width:1200px;-webkit-print-color-adjust:exact}
+#s{position:relative;width:1200px;border-radius:22px}
+b{font-weight:700}.sheet{position:absolute;background:var(--paper);border-radius:3px}
+[dir=ltr] .book{font-family:Georgia,serif}
+svg{position:absolute;left:0;top:0;overflow:visible}
+.pen{fill:none;stroke:var(--red);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.no{position:absolute;width:25px;height:25px;border-radius:50%;background:var(--red);color:#fff;font:700 15px/25px Vazirmatn;text-align:center}
+.nw{white-space:nowrap}
+</style>
+<body><div id="s"></div>
+<script>
+const q=new URLSearchParams(location.search),S=q.get('s'),L=q.get('l')||'fa',fa=L==='fa',el=document.getElementById('s')
+document.documentElement.dir=fa?'rtl':'ltr'
+const T=(f,e)=>fa?f:e, num=n=>fa?String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]).replace('.','٫'):String(n)
+const start=fa?'right':'left', end=fa?'left':'right'
+const size=(w,h,bg,color)=>{el.style.cssText=`width:${w}px;height:${h}px;background:${bg};color:${color||'inherit'}`;document.body.style.width=w+'px'}
+
+// ---- the same few lines, as typed and as edited: taken from examples/*/raw.md and edited.md
+const RAW=T(
+ `<p><m k=1 t=strike>لازم به ذکر است که</m> این کتاب یک کتاب علمی <m k=2 t=ring>نمی باشد</m>.</p>
+  <p>پدرم چین بهاره را <m k=3 t=arc>نمی فروخت</m>. <m k=4 t=ring>میگفت</m> <m k=5 t=ring>"</m>این یکی را برای مهمان نگه دار<m t=ring>" .</m></p>
+  <p>بگذارید <m k=6 t=ring>2</m> هفته در ظرف دربسته بماند تا عطرش جا بیفتد.</p>`,
+ `<p>There were 41 boats on it in 1968 <m k=1 t=ring>--</m> there are 6 now.</p>
+  <p><m k=2 t=strike>It is important to note that</m> the list was <m k=3 t=strike>not just a record, but a testament to a way of life.</m> The colour of each hull was written beside the name, then <m k=4 t=strike>the</m> the engine.</p>
+  <p>Kittiwake, <m k=5 t=ring>gray</m>, nobody would say<m k=6 t=ring> .</m></p>`)
+const DONE=T(
+ `<p>این کتاب، کتاب علمی <i>نیست</i>.</p>
+  <p>پدرم چین بهاره را <i>نمی‌فروخت</i>. <i>می‌گفت</i>: <i>«</i>این یکی را برای مهمان نگه دار<i>.»</i></p>
+  <p>بگذارید <i>دو</i> هفته در ظرف دربسته بماند تا عطرش جا بیفتد.</p>`,
+ `<p>There were 41 boats on it in 1968<i>.</i> <i>There</i> are 6 now.</p>
+  <p><i>The</i> list was <i>a record, and it was how he said who belonged.</i> The colour of each hull was written beside the name, then the engine.</p>
+  <p>Kittiwake, <i>grey</i>, nobody would say<i>.</i></p>`)
+const WHY=T(['حشو','جملهٔ ساده','نیم‌فاصله','«می» چسبیده','گیومهٔ فارسی','عدد به حروف'],
+            ['two hyphens','filler','stock phrase','word twice','British spelling','stray space'])
+
+const style=document.createElement('style');style.textContent=`
+.txt p{margin-bottom:.55em}.txt i{font-style:normal;background:#dfe8fb;padding:3px 0;border-radius:2px}.txt m{position:relative}`;document.head.append(style)
+
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647-.5
+function pen(host){ // proof marks drawn over the marked words
+  const o=host.getBoundingClientRect(),out=[];let g=''
+  host.querySelectorAll('m').forEach(m=>{const t=m.getAttribute('t'),k=m.getAttribute('k')
+    const rs=[...m.getClientRects()].filter(r=>r.width>1);let first=true
+    for(const r of rs){const x=r.left-o.left,y=r.top-o.top,w=r.width,h=r.height,cy=y+h*.54;let d
+      if(t==='strike'){d=`M${x-5} ${cy+3}`;const n=Math.max(2,Math.round(w/70));for(let i=1;i<=n;i++)d+=`Q${x-5+(w+10)*(i-.5)/n} ${cy+rnd()*13} ${x-5+(w+10)*i/n} ${cy+rnd()*5}`}
+      else if(t==='arc'){d=`M${x+2} ${y+h*.84}Q${x+w/2} ${y+h*1.12} ${x+w-2} ${y+h*.82}`}
+      else{const rx=w/2+(w<40?6:13),ry=Math.min(h*.42,24),cx=x+w/2;d=`M${cx+rx*.5} ${cy-ry}C${cx-rx*.7} ${cy-ry*1.35} ${cx-rx*1.25} ${cy+ry*.2} ${cx-rx*.5} ${cy+ry*.9}C${cx+rx*.3} ${cy+ry*1.35} ${cx+rx*1.2} ${cy+ry*.7} ${cx+rx} ${cy-ry*.1}C${cx+rx*.9} ${cy-ry*.8} ${cx+rx*.3} ${cy-ry*1.15} ${cx-rx*.1} ${cy-ry*1.02}`}
+      g+=`<path class=pen pathLength=1 data-k="${k||''}" d="${d}"/>`
+      if(first&&k)out.push([k,fa?x+w:x,y]);first=false}})
+  const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('width',o.width);s.setAttribute('height',o.height);s.innerHTML=g;host.append(s);return out}
+
+const scene={
+hero(){
+  size(1200,600,'var(--red)','#fff');el.style.overflow='hidden'
+  const P=q.get('pages')||'../../../../pages'
+  el.innerHTML=`<div style="position:absolute;${start}:52px;top:58px;width:360px">
+    <div dir=ltr style="font:700 124px/.93 Vazirmatn;letter-spacing:-5px;text-align:${start}">book-<br>craft</div>
+    <div style="font:700 31px/1.55 Vazirmatn;margin-top:44px">${T('ویراستار و صفحه‌آرای کتاب،<br>برای ایجنت شما','An editor and typesetter<br>for your book')}</div>
+    <div style="font:400 22px/1.7 Vazirmatn;margin-top:16px;color:#ffd9d9">${T('قواعد کشور خودش،<br>لحن نویسندهٔ خودش','The rules of its country.<br>The voice of its author.')}</div></div>
+   <div id=spread style="position:absolute;${end}:0;top:0;height:600px;width:760px">
+     <img src="${P}/${L}-b.png" style="position:absolute;${end}:34px;top:76px;width:372px;transform:rotate(${T(-5,5)}deg);box-shadow:0 10px 40px #5c0009aa">
+     <img src="${P}/${L}-a.png" style="position:absolute;${end}:300px;top:44px;width:404px;transform:rotate(${T(2,-2)}deg);box-shadow:0 10px 40px #5c0009aa"></div>
+   <div id=raw class="sheet txt book" style="${end}:96px;top:66px;width:604px;height:600px;padding:50px 52px;color:var(--ink);font-size:${T(28,25)}px;line-height:${T(2.15,2)}">${RAW}</div>
+   <div id=done class="sheet txt book" style="${end}:96px;top:66px;width:604px;height:600px;padding:50px 52px;color:var(--ink);font-size:${T(28,25)}px;line-height:${T(2.15,2)}">${DONE}</div>`
+  pen(document.getElementById('raw'))
+  const $=i=>document.getElementById(i),ease=x=>x<0?0:x>1?1:x*x*(3-2*x)
+  window.LEN=9; window.at=t=>{ // seconds
+    const slide=(e,p)=>{e.style.transform=`translateY(${(1-p)*620}px) rotate(${(1-p)*(fa?-3:3)}deg)`;e.style.visibility=p<=0?'hidden':'visible'}
+    const out=ease((t-1.7)/.6),back=ease((t-7.5)/.7)
+    slide($('spread'),t<4?1-out:back)
+    const inn=ease((t-2)/.6);slide($('raw'),t<7.2?inn:1-ease((t-7.2)/.5))
+    const ps=[...$('raw').querySelectorAll('.pen')];ps.forEach((p,i)=>{const v=ease((t-2.8-i*.24)/.24);p.style.strokeDasharray=`${v} 1.01`;p.style.opacity=v>0?1:0})
+    const fix=ease((t-5.1)/.9);$('done').style.clipPath=`inset(0 0 ${(1-fix)*100}% 0)`;$('done').style.visibility=fix>0?'visible':'hidden'
+    if(t>=7.2){slide($('done'),1-ease((t-7.2)/.5));$('raw').style.visibility='hidden'}else $('done').style.transform=''
+  };at(+q.get('t')||0)},
+
+marks(){
+  size(1200,T(610,570),'var(--desk)')
+  const h=T(424,384),box=(id,side,label,body)=>`<div style="position:absolute;${side}:44px;top:30px;width:544px;font:700 24px/1.4 Vazirmatn">${label}</div>
+   <div id=${id} class="sheet txt book" style="${side}:44px;top:78px;width:544px;height:${h}px;padding:${T('34px 42px','36px 40px')};font-size:${T(27,23)}px;line-height:${T(2.1,1.95)}">${body}</div>`
+  el.innerHTML=box('raw',start,T('پیش از ویرایش','As typed'),RAW)+box('done',end,T('پس از ویرایش','Edited'),DONE)
+   +`<div style="position:absolute;inset-inline:44px;bottom:28px;display:flex;justify-content:space-between">${WHY.map((w,i)=>`<span class=nw style="font:400 ${T(22,21)}px/1.6 Vazirmatn;display:flex;gap:9px;align-items:center"><span class=no style="position:static">${num(i+1)}</span>${w}</span>`).join('')}</div>`
+  const r=document.getElementById('raw');for(const[k,x,y]of pen(r)){const n=document.createElement('span');n.className='no';n.textContent=num(k);n.style.cssText=`left:${x-(fa?6:18)}px;top:${y-(fa?12:19)}px`;r.append(n)}},
+
+head(){
+  const i=+q.get('n'),H=T(['پیش و پس از ویرایش','صفحه‌های واقعی','نصب','اولین کتاب','یاد گرفتن از کتاب شما','هر کشور، قواعد خودش','چیزی بی‌خبر حذف نمی‌شود'],
+    ['Before and after','Real pages','Install','Your first book','Learning from your book','Each country, its own rules','Nothing goes missing'])
+  size(1200,92,'var(--ink)','#fff');el.style.borderRadius='14px'
+  el.innerHTML=`<div style="position:absolute;${start}:0;top:0;width:92px;height:92px;border-start-start-radius:14px;border-end-start-radius:14px;background:var(--red);font:700 42px/92px Vazirmatn;text-align:center">${num(i)}</div>
+   <div class=nw style="position:absolute;${start}:124px;top:0;font:700 38px/90px Vazirmatn">${H[i-1]}</div>
+   <div style="position:absolute;${end}:30px;top:0;display:flex;gap:9px">${H.map((_,k)=>`<span style="width:26px;height:${k+1===i?48:24}px;background:${k+1===i?'var(--red)':'#3b404c'};border-radius:0 0 5px 5px"></span>`).join('')}</div>`},
+
+flow(){
+  size(1200,420,'var(--ink)','#fff')
+  const A=T([['تحقیق','قواعد امروزِ<br>همان کشور'],['اصلاح فنی','فاصله، نویسه<br>و نشانه'],['نمونه','چند صفحه<br>برای تأیید شما'],['ویرایش','ساختار، جمله<br>و یکدستی'],['نگهبان','چه چیزی<br>کم یا زیاد شد؟'],['صفحه‌آرایی','پی‌دی‌اف و ورد']],
+           [['Research','today’s rules<br>in that country'],['Mechanics','spacing, letters,<br>punctuation'],['Sample','a few pages<br>for your yes'],['Edit','structure, line,<br>consistency'],['Guard','what was lost<br>or added?'],['Layout','PDF and Word']])
+  const w=1112/6
+  el.innerHTML=`<div style="position:absolute;inset-inline:44px;top:128px;height:3px;background:#444a57"></div>`+A.map(([a,b],i)=>{const you=i===2;return`<div style="position:absolute;${start}:${44+i*w}px;top:92px;width:${w}px;text-align:center">
+    <div style="width:74px;height:74px;margin:auto;border-radius:50%;background:${you?'#fff':'var(--red)'};color:${you?'var(--red)':'#fff'};font:700 34px/74px Vazirmatn">${num(i+1)}</div>
+    <div style="font:700 27px/1.5 Vazirmatn;margin-top:20px">${a}</div><div style="font:400 20.5px/1.65 Vazirmatn;color:#b9bfcc;margin-top:4px">${b}</div></div>`}).join('')
+   +`<svg width=1200 height=420><path d="${(()=>{const X=i=>fa?1200-44-w*(i+.5):44+w*(i+.5),a=X(4),b=X(3);return`M${a} 84C${a} 34 ${b} 34 ${b} 78`})()}" fill=none stroke="#fff" stroke-width=3 stroke-linecap=round stroke-dasharray="2 9"/></svg>
+   <div class=nw style="position:absolute;${start}:${44+w*3}px;width:${w*2}px;text-align:center;top:14px;font:400 19px/1.4 Vazirmatn;color:#b9bfcc">${T('اگر چیزی گم شد','if something is gone')}</div>
+   <div style="position:absolute;inset-inline:44px;bottom:28px;border-top:1.5px solid #3b404c;padding-top:20px;font:400 23px/1.6 Vazirmatn;color:#fff">${T('هر جا چیزی خوانا یا قابل بررسی نباشد، حدس نمی‌زند: <b style="color:#ff7b84">[؟ پرسش از نویسنده]</b>','What cannot be read or checked is not guessed: <b style="color:#ff7b84">[? question for the author]</b>')}</div>`},
+
+learn(){ // real counts from the approved pair: 507 old paragraphs, 247 kept word for word, 235 changed, 25 dropped, 123 added
+  size(1200,616,'var(--paper)');el.style.border='1.5px solid #d4d8e0'
+  const row=(n,c)=>Array.from({length:n},()=>c),old=row(507,'#c3c8d2'),neu=[...row(247,'#c3c8d2'),...row(235,'#d2202f'),...row(123,'#2450b2')]
+  let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;const mix=neu.map(c=>[r(),c]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])
+  const lines=(a,cols)=>[...new Set(a)].map(k=>`<path fill="${k}" d="${a.map((c,i)=>c===k?`M${(i%cols)*23} ${Math.floor(i/cols)*13}h19v7h-19z`:'').join('')}"/>`).join('')
+  const pg=(side,label,sub,a)=>`<div style="position:absolute;${side}:52px;top:34px;width:414px"><div style="font:700 27px/1.4 Vazirmatn">${label}</div><div style="font:400 20px/1.5 Vazirmatn;color:var(--mute)">${sub}</div></div>
+    <div style="position:absolute;${side}:52px;top:122px;width:414px;height:${Math.ceil(605/18)*13+0}px"><svg width=414 height=450 dir=ltr>${lines(a,18)}</svg></div>`
+  const key=(c,n,t)=>`<div style="display:flex;gap:14px;align-items:baseline"><b style="font:700 44px/1.15 Vazirmatn;color:${c};min-width:82px">${num(n)}</b></div><div style="font:400 20px/1.5 Vazirmatn;margin-bottom:20px">${t}</div>`
+  el.innerHTML=pg(start,T('نسخهٔ خام','Raw version'),T('۵۰۷ بند','507 paragraphs'),old)+pg(end,T('نسخهٔ تأییدشده','Approved version'),T('۶۰۵ بند','605 paragraphs'),mix)
+   +`<div style="position:absolute;${start}:512px;top:112px;width:180px">${key('#7a8191',247,T('بند، کلمه به کلمه<br>همان ماند','kept, word<br>for word'))}${key('#d2202f',235,T('بند ویرایش شد','edited'))}${key('#2450b2',123,T('بند توضیح تازه','new, to explain'))}</div>`},
+
+quotes(){
+  size(1200,560,'var(--paper)');el.style.border='1.5px solid #d4d8e0'
+  const A=[['«کتاب»',T('فارسی','Persian'),1],['“book”',T('انگلیسی آمریکا','English, US')],['‘book’',T('انگلیسی بریتانیا','English, UK')],['«كتاب»',T('عربی','Arabic'),1],['„Buch“',T('آلمانی','German')],['« livre »',T('فرانسوی','French')],['«libro»',T('اسپانیایی','Spanish')],['«книга»',T('روسی','Russian')],['“kitap”',T('ترکی','Turkish')],['「本」',T('ژاپنی','Japanese')],['“书”',T('چینی','Chinese')],['「書」',T('چینی، تایوان','Chinese, Taiwan')]]
+  el.innerHTML=`<div style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr)">${A.map(([t,n,v],i)=>`<div style="border-inline-start:${i%4?'1.5px solid #dfe2e8':'0'};border-top:${i>3?'1.5px solid #dfe2e8':'0'};text-align:center;padding-top:26px">
+    <div class=q dir=${v?'rtl':'ltr'} style="font:${v?'700 54px':'400 58px'}/1.55 ${v?'Vazirmatn':"Georgia,'Hiragino Mincho ProN','Songti SC',serif"}">${t}</div><div style="font:400 22px/1.5 Vazirmatn;color:var(--mute)">${n}</div></div>`).join('')}</div>`
+  const w=document.createTreeWalker(el,4),ns=[];while(w.nextNode())if(w.currentNode.parentElement.className==='q')ns.push(w.currentNode)
+  ns.forEach(n=>{const s=document.createElement('span');s.innerHTML=n.data.replace(/[«»“”‘’„「」]/g,'<span style="color:var(--red)">$&</span>');n.replaceWith(...s.childNodes)})},
+
+trims(){
+  const A=T([['جیبی',115,165],['پالتویی',125,200],['رقعی',145,215],['وزیری',165,235],['خشتی',220,220],['رحلی',210,280]],[['5 × 8 in',127,203.2],['A5',148,210],['5.5 × 8.5 in',139.7,215.9],['6 × 9 in',152.4,228.6],['7 × 10 in',177.8,254],['8.5 × 11 in',215.9,279.4]])
+  size(1200,470,'var(--blue)','#fff')
+  const k=T(1.0,1.02),sum=A.reduce((s,a)=>s+a[1]*k,0),gap=(1112-sum)/5
+  let x=44;el.innerHTML=A.map(([n,w,h],i)=>{const W=w*k,H=h*k,o=`<div style="position:absolute;${start}:${x}px;bottom:112px;width:${W}px;height:${H}px;background:#fff">
+     <div style="position:absolute;inset-block:${20*k}px;inset-inline-start:${15*k}px;inset-inline-end:${20*k}px;background:repeating-linear-gradient(#b8c7ec 0 3px,transparent 3px 13px)"></div></div>
+     <div class=nw style="position:absolute;${start}:${x+W/2-100}px;width:200px;text-align:center;bottom:38px;font:700 23px/1.4 Vazirmatn">${n}<br><span dir=ltr style="font:400 18.5px/1.4 Vazirmatn;color:#c9d6f7">${num(Math.round(w))} × ${num(Math.round(h))}</span></div>`;x+=W+gap;return o}).join('')
+   +`<div style="position:absolute;${start}:44px;top:30px;font:400 21px/1.5 Vazirmatn;color:#c9d6f7">${T('اندازه‌ها به میلی‌متر و با مقیاس واقعی نسبت به هم','Millimetres, drawn to one scale')}</div>`},
+
+guard(){
+  const G=JSON.parse(q.get('g'));size(1200,496,'var(--ink)','#fff')
+  const r=(k,v,c)=>`<div style="display:flex;gap:18px;padding:13px 0;border-top:1.5px solid #333845;font-size:23px;line-height:1.6"><span style="width:200px;flex:none;color:#b9bfcc">${k}</span><span style="color:${c||'#fff'}">${v}</span></div>`
+  const m=(k,a,b)=>`<div style="flex:1"><div style="font:400 20px/1.5 Vazirmatn;color:#b9bfcc">${k}</div><div style="font:700 33px/1.5 Vazirmatn">${num(a)} ${T('←','→')} ${num(b)}</div></div>`
+  el.innerHTML=`<div style="position:absolute;inset:36px 48px"><div style="display:flex;gap:20px;margin-bottom:26px">${G.m.map(x=>m(...x)).join('')}</div>${G.r.map(x=>r(x[0],x[1],{red:'#ff7b84',blue:'#9db8ff'}[x[2]])).join('')}</div>`},
+
+pages(){
+  const P=q.get('pages'),F=q.get('f').split(','),W=344,H=T(510,532)
+  size(1200,H*2+44*3,'var(--ink)');el.style.overflow='hidden'
+  el.innerHTML=`<div style="position:absolute;inset:44px;display:grid;grid-template-columns:repeat(3,${W}px);justify-content:space-between;row-gap:44px">${F.map(n=>`<img src="${P}/${n}.png" style="width:${W}px;height:${H}px;display:block;border-radius:2px">`).join('')}</div>`},
+}
+document.fonts.load('700 20px Vazirmatn').then(()=>document.fonts.load('20px Vazirmatn')).then(()=>{scene[S]();return Promise.all([...document.images].map(i=>i.decode().catch(()=>{})))}).then(()=>{window.ready=[el.offsetWidth,el.offsetHeight]})
+</script>

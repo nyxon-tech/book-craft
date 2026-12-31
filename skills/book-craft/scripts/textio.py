@@ -26,6 +26,9 @@ class ManuscriptError(Exception):
     pass
 
 
+ITEM = re.compile(r"- |[0-9۰-۹]{1,3}\. ")
+
+
 def read(path, media_dir=None):
     """Return (markdown, notes). notes is a list of things the reader should know."""
     ext = os.path.splitext(path)[1].lower()
@@ -208,7 +211,8 @@ class _Docx:
             return ""
         if level:
             return "#" * min(level, 6) + " " + text.replace("\\\n", " ")
-        return ("- " + text) if is_list else text
+        text = re.sub(r"^[•●▪◦]\s+", "- ", re.sub(r"^([0-9۰-۹]{1,3}\.)\s+", r"\1 ", text))  # markers typed by hand
+        return "- " + text if is_list and not ITEM.match(text) else text
 
     def table(self, t):
         rows = []
@@ -272,7 +276,7 @@ def read_docx(path, media_dir=None):
             info.append("no heading styles found: mark chapters with '# ' by hand before going on")
     out, prev = [], ""
     for b in blocks:  # keep list items together
-        out.append(("\n" if b.startswith("- ") and prev.startswith("- ") else "\n\n") + b if out else b)
+        out.append(("\n" if ITEM.match(b) and ITEM.match(prev) else "\n\n") + b if out else b)
         prev = b
     return "".join(out) + "\n", info
 

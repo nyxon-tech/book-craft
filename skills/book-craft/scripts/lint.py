@@ -118,7 +118,7 @@ FA_RULES = [
     R("fa-paren-in", "error", r"(?<=\()[ \t]+(?=\S)|(?<=\S)[ \t]+(?=\))", "", "space inside ( )"),
     R("fa-paren-out", "error", rf"(?<=[{FA}])(?=\([{FA}])|(?<=\))(?=[{FA}])", " ", "( ) needs a space outside"),
     R("fa-quotes", "error", rf"[\"“”]([^\"“”\n]*[{FA}][^\"“”\n]*)[\"“”]", r"«\1»", "Latin quotation marks around Persian text"),
-    R("fa-latin-digit", "choice", r"(?<![A-Za-z0-9۰-۹.,/_:=+−^-])[0-9]+(?![.,/_=+−^%-]\w|[A-Za-z0-9۰-۹])", None,
+    R("fa-latin-digit", "choice", r"(?<![A-Za-z0-9۰-۹.,/_:=+−^-])(?!(?<![\s\S])[0-9]+\.\s)[0-9]+(?![.,/_=+−^%-]\w|[A-Za-z0-9۰-۹])", None,
       "Latin digits in Persian text: allowed for formulas, otherwise Persian digits"),
     R("fa-decimal", "look", r"(?<![\w.])[۰-۹]+[.,/][۰-۹]+(?![\w.])", None, "decimal is «٫», thousands «٬»; the slash is for dates and fractions; a dot is right only in a section number"),
 ] + [R("fa-usage", "look", rf"(?<![{FA}{Z}])(?:{k})(?![{FA}{Z}])", None, v) for k, v in FA_WORDS.items()]

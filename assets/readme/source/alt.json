@@ -1,0 +1,54 @@
+{
+ "marks": {
+  "en": "The same lines as typed and as edited. On the typed page a red pen marks six faults: two hyphens for a full stop, a filler phrase, a stock phrase, a doubled word, American spelling and a stray space. On the edited page the corrections are highlighted.",
+  "fa": "همان چند خط، پیش و پس از ویرایش. در صفحهٔ خام شش خطا با قلم قرمز علامت خورده: حشو، جملهٔ پیچیده، نیم‌فاصله، «می» چسبیده، گیومهٔ لاتین و عدد. در صفحهٔ دیگر جای اصلاح‌ها رنگی است."
+ },
+ "flow": {
+  "en": "Six steps: research today's rules in that country; mechanics; a sample for your approval; edit; guard, which checks what was lost or added and sends the text back to editing if something is gone; layout as PDF and Word. What cannot be read or checked becomes a question for the author.",
+  "fa": "شش گام: تحقیق دربارهٔ قواعد امروز همان کشور، اصلاح فنی، نمونه برای تأیید شما، ویرایش، نگهبان که می‌سنجد چه کم یا زیاد شده و اگر چیزی گم شده باشد متن را به ویرایش برمی‌گرداند، و صفحه‌آرایی در پی‌دی‌اف و ورد. هر چه خوانا یا قابل بررسی نباشد از نویسنده پرسیده می‌شود."
+ },
+ "learn": {
+  "en": "A raw book of 507 paragraphs beside its approved version of 605, one bar per paragraph: 247 kept word for word, 235 edited, 123 new.",
+  "fa": "کتاب خام با ۵۰۷ بند کنار نسخهٔ تأییدشده با ۶۰۵ بند، هر بند یک خط کوچک: ۲۴۷ بند کلمه به کلمه ماند، ۲۳۵ بند ویرایش شد و ۱۲۳ بند تازه است."
+ },
+ "quotes": {
+  "en": "The word book inside the quotation marks of twelve languages and countries: Persian, US and UK English, Arabic, German, French, Spanish, Russian, Turkish, Japanese, and Chinese in China and Taiwan.",
+  "fa": "واژهٔ کتاب در گیومهٔ دوازده زبان و کشور: فارسی، انگلیسی آمریکا و بریتانیا، عربی، آلمانی، فرانسوی، اسپانیایی، روسی، ترکی، ژاپنی، و چینی در چین و تایوان."
+ },
+ "trims": {
+  "en": "Six page sizes drawn to one scale: 5 by 8, A5, 5.5 by 8.5, 6 by 9, 7 by 10 and 8.5 by 11 inches.",
+  "fa": "شش قطع کتاب با یک مقیاس: جیبی، پالتویی، رقعی، وزیری، خشتی و رحلی."
+ },
+ "guard": {
+  "en": "The report of the guard on the English sample: words, words per sentence and first person before and after; one open question missing; three phrases reworded; no paragraph lost.",
+  "fa": "گزارش نگهبان دربارهٔ نمونهٔ فارسی: شمار کلمه، طول جمله و اول‌شخص پیش و پس از ویرایش؛ یک پرسش باز که دیگر در متن نیست؛ سه عبارت عوض‌شده؛ هیچ بندی گم نشده است."
+ },
+ "head-1": {
+  "en": "1. Before and after",
+  "fa": "۱. پیش و پس از ویرایش"
+ },
+ "head-2": {
+  "en": "2. Real pages",
+  "fa": "۲. صفحه‌های واقعی"
+ },
+ "head-3": {
+  "en": "3. Install",
+  "fa": "۳. نصب"
+ },
+ "head-4": {
+  "en": "4. Your first book",
+  "fa": "۴. اولین کتاب"
+ },
+ "head-5": {
+  "en": "5. Learning from your book",
+  "fa": "۵. یاد گرفتن از کتاب شما"
+ },
+ "head-6": {
+  "en": "6. Each country, its own rules",
+  "fa": "۶. هر کشور، قواعد خودش"
+ },
+ "head-7": {
+  "en": "7. Nothing goes missing",
+  "fa": "۷. چیزی بی‌خبر حذف نمی‌شود"
+ }
+}

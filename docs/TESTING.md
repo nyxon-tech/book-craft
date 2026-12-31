@@ -4,7 +4,7 @@
 python3 -m unittest discover -s tests
 ```
 
-28 tests, about two seconds, Python only. The PDF test is skipped without Chrome or Edge. Last run: 30 December 2026, macOS, Python 3.9, Chrome 159, all passing.
+29 tests, about two seconds, Python only. The PDF test is skipped without Chrome or Edge. Last run: 31 December 2026, macOS, Python 3.9, Chrome 159, all passing.
 
 They check that:
 

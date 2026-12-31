@@ -68,6 +68,10 @@ class Persian(unittest.TestCase):
     def test_digits(self):
         self.assertEqual(fa("سال 1402 و فصل 3، تلفن 021-1234، نسخهٔ 2.5", digits=True), "سال ۱۴۰۲ و فصل ۳، تلفن 021-1234، نسخهٔ 2.5")
 
+    def test_list_numbers_are_markup(self):
+        self.assertEqual(fa("1. یک\n2. دو در سال 1402. بعد", digits=True), "1. یک\n2. دو در سال ۱۴۰۲. بعد")
+        self.assertNotIn("fa-latin-digit", rules("1. یک\n2. دو", "fa"))
+
     def test_variants_and_not_lookalikes(self):
         self.assertIn("spelling-variant", rules("مسئله و باز مسأله", "fa"))
         self.assertIn("spelling-variant", rules(f"کتابخانه و باز کتاب{Z}خانه", "fa"))
@@ -168,7 +172,7 @@ class Files(unittest.TestCase):
         cfg = build.load_config(os.path.join(ROOT, "examples", name, "book.json"))
         sections, notes = build.parse(read("examples", name, "edited.md"))
         out = self.path("b.docx")
-        build.Docx(cfg, notes, ROOT).build(sections, out)
+        build.Docx(cfg, notes, os.path.join(ROOT, "examples", name)).build(sections, out)
         return out
 
     def test_word_file_round_trip(self):
@@ -178,9 +182,10 @@ class Files(unittest.TestCase):
                 for n in z.namelist():
                     if n.endswith((".xml", ".rels")):
                         xml.dom.minidom.parseString(z.read(n))
-            back, _ = textio.read(out)
+            back, _ = textio.read(out, self.path("media-" + name))
             g = compare.guard(read("examples", name, "edited.md"), back, lang)
-            self.assertEqual([m for m in g["missing"] if m[0] not in ("note", "formula")], [], name)
+            self.assertEqual([m for m in g["missing"] if m[0] not in ("note", "formula", "image")], [], name)
+            self.assertRegex(back, r"!\[[^\]]*\]\([^)]+\.png\)")
             self.assertEqual([t for _, t in g["paragraphs_missing"]], [], name)
 
     def test_superscripts_survive_word(self):
@@ -231,7 +236,7 @@ class Files(unittest.TestCase):
             self.skipTest("no Chrome or Edge")
         cfg = build.load_config(os.path.join(ROOT, "examples/fa-tea/book.json"))
         sections, notes = build.parse(read("examples/fa-tea/edited.md"))
-        info = build.build_pdf(cfg, sections, notes, ROOT, self.path("b.pdf"))
+        info = build.build_pdf(cfg, sections, notes, os.path.join(ROOT, "examples/fa-tea"), self.path("b.pdf"))
         pages, dests = build.read_pdf(self.path("b.pdf"))
         self.assertEqual(pages, info["pages"])
         for n in range(len(sections)):
